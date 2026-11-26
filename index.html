@@ -42,6 +42,8 @@
   --gut-r:max(16px, env(safe-area-inset-right, 0px));
 }
 *{box-sizing:border-box}
+html,body{margin:0;padding:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;background:var(--black)}
 body{background:var(--black);color:var(--cream);font-family:var(--f-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img,video{max-width:100%;display:block}
@@ -111,8 +113,8 @@ section{position:relative}
 .manifesto .wrap{position:relative;display:grid;justify-items:center;text-align:center;gap:28px}
 .manifesto h2{margin:0;display:grid;justify-items:center;gap:0}
 .manifesto h2 .l1,.manifesto h2 .l3{font-family:var(--f-display);font-weight:800;text-transform:uppercase;letter-spacing:-.02em;font-size:clamp(28px,5vw,64px);line-height:1;color:var(--cream)}
-.manifesto h2 .script{font-size:clamp(84px,15vw,200px);margin:-.06em 0 -.12em;color:var(--sand);text-shadow:0 10px 50px rgba(0,0,0,.5)}
-.manifesto h2 .l3{background:var(--title-grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:clamp(48px,10vw,132px);letter-spacing:-.04em}
+.manifesto h2 .script{font-size:clamp(56px,17vw,200px);margin:-.06em 0 -.12em;color:var(--sand);text-shadow:0 10px 50px rgba(0,0,0,.5)}
+.manifesto h2 .l3{background:var(--title-grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:clamp(44px,13vw,132px);letter-spacing:-.04em}
 .manifesto p{margin:0;max-width:34em;color:var(--cream-soft);font-size:clamp(16px,1.6vw,19px)}
 
 /* reuniones */
@@ -154,7 +156,7 @@ section{position:relative}
 .pastores figure img{width:100%;height:auto;aspect-ratio:642/697;object-fit:contain;max-width:600px;margin-inline:auto;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
 .pastores .copy{display:grid;gap:26px;padding-block:clamp(80px,9vw,130px)}
 .pastores h2{margin:0;font-size:clamp(46px,6.6vw,88px)}
-.pastores h2 .amp{font-family:var(--f-script);text-transform:none;font-weight:400;color:var(--sand);-webkit-text-fill-color:var(--sand);letter-spacing:0;font-size:.8em;margin:0 .06em;display:inline-block;transform:translateY(.08em)}
+.pastores h2 .amp{color:var(--sand);-webkit-text-fill-color:var(--sand);font-weight:400}
 .names{display:flex;flex-wrap:wrap;gap:14px 40px}
 .names div{display:grid;gap:2px}
 .names .role{font-size:22px;font-weight:400;color:#fff;letter-spacing:-.01em}
@@ -213,6 +215,23 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 .foot-brand .tagline{font-size:8px;padding-left:.62em;color:rgba(255,255,255,.78)}
 footer small{color:var(--cream-soft);font-size:13px;letter-spacing:.06em;line-height:1.7}
 
+
+@media (max-width:560px){
+  body{font-size:16px}
+  .pad{padding-block:72px}
+  .sec-head{margin-bottom:32px}
+  .post{border-radius:18px}
+  .post .when .pill{min-height:42px;padding:0 20px;font-size:12px}
+  .post .when span.note{font-size:11px}
+  .pastores .copy{gap:20px}
+  .names .role{font-size:19px}
+  .comunidad .ph{aspect-ratio:1/1}
+  .instituto .bigmark{width:78vw;right:-22%;opacity:.8}
+  .visita .row{flex-direction:column;align-items:stretch}
+  .visita .row a{justify-content:center}
+  footer .wrap{flex-direction:column;align-items:center;text-align:center}
+  .top .wrap{min-height:64px}
+}
 /* entrance */
 .rise{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
 .rise.d1{animation-delay:.15s}.rise.d2{animation-delay:.3s}
@@ -294,7 +313,7 @@ footer small{color:var(--cream-soft);font-size:13px;letter-spacing:.06em;line-he
       </figure>
       <div class="copy">
         <span class="eyebrow">Nuestros pastores</span>
-        <h2 class="title" id="pastores-t">Victor <span class="amp">&amp;</span> Anna Giménez</h2>
+        <h2 class="title" id="pastores-t">Victor <span class="amp">&amp;</span><br>Anna Giménez</h2>
         <div class="names">
           <div><span class="role">Pastor</span><span class="who">Victor Giménez</span></div>
           <div><span class="role">Pastora</span><span class="who">Anna Giménez</span></div>
