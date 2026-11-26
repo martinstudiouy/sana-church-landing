@@ -93,7 +93,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hero{position:relative;background:var(--black);overflow:hidden}
 .hero video,.hero .poster{width:100%;height:min(100vh, 56.25vw);min-height:560px;object-fit:cover}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(180deg,rgba(10,2,3,0),var(--black) 92%);pointer-events:none}
-@media (max-width:640px){.hero video,.hero .poster{height:min(440px,112vw);min-height:0}.hero::after{height:22%}}
+@media (max-width:640px){.hero video,.hero .poster{height:100vh;height:100svh;min-height:520px}.hero::after{height:18%}}
 
 /* sections */
 section{position:relative}
@@ -260,7 +260,7 @@ footer small{color:var(--cream-soft);font-size:13px;letter-spacing:.06em;line-he
 
 <main>
   <section class="hero" id="inicio" aria-label="Sana Church, Comunidad Apostólica">
-    <video id="heroVideo" src="video/loop-sana.mp4" poster="img/hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <video id="heroVideo" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
   </section>
 
   <section class="manifesto pad" aria-labelledby="manifiesto-t">
@@ -385,6 +385,15 @@ footer small{color:var(--cream-soft);font-size:13px;letter-spacing:.06em;line-he
   function onScroll(){ top.classList.toggle('solid', window.scrollY>40); }
   onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
   var v=document.getElementById('heroVideo');
+  var mq=window.matchMedia('(max-width:640px)');
+  function pick(){
+    var vert=mq.matches, src=vert?'video/loop-sana-vertical.mp4':'video/loop-sana.mp4';
+    if(v.getAttribute('src')===src) return;
+    v.setAttribute('poster', vert?'img/hero-poster-vertical.jpg':'img/hero-poster.jpg');
+    v.setAttribute('src', src); v.load();
+    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){ var q=v.play(); if(q&&q.catch) q.catch(function(){}); }
+  }
+  pick(); if(mq.addEventListener) mq.addEventListener('change', pick);
   try{
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ v.removeAttribute('autoplay'); v.pause(); v.currentTime=3.5; }
     else { var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
