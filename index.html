@@ -188,6 +188,24 @@ section{position:relative}
 .instituto p{margin:0;max-width:32em;font-size:clamp(17px,1.7vw,20px);color:var(--ink-soft)}
 .instituto p b{color:var(--ink)}
 
+/* instagram */
+.insta{background:var(--black);overflow:hidden}
+.insta .sec-head .handle{color:var(--sand);text-decoration:none;border-bottom:1px solid rgba(235,172,114,.4)}
+.insta .sec-head .handle:hover{border-color:var(--sand)}
+.ig-reel{position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.ig-track{display:flex;gap:clamp(12px,1.6vw,20px);width:max-content;animation:igloop var(--ig-dur,60s) linear infinite;padding-block:6px}
+.ig-reel:hover .ig-track,.ig-reel:focus-within .ig-track{animation-play-state:paused}
+@keyframes igloop{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ig-tile{position:relative;flex:none;width:clamp(200px,22vw,300px);aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#1a0807;display:block;text-decoration:none;color:var(--cream)}
+.ig-tile img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.ig-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,2,3,.85));opacity:0;transition:opacity .3s}
+.ig-tile .cap{position:absolute;left:14px;right:14px;bottom:12px;z-index:1;font-size:13px;line-height:1.4;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ig-tile:hover img,.ig-tile:focus-visible img{transform:scale(1.05)}
+.ig-tile:hover::after,.ig-tile:focus-visible::after,.ig-tile:hover .cap,.ig-tile:focus-visible .cap{opacity:1;transform:none}
+.ig-tile .kind{position:absolute;top:10px;right:10px;z-index:1;width:22px;height:22px;color:#fff;filter:drop-shadow(0 1px 4px rgba(0,0,0,.6))}
+.ig-foot{display:flex;justify-content:center;margin-top:36px}
+@media (max-width:560px){.ig-tile{width:62vw;border-radius:14px}.ig-tile .cap{display:none}}
+
 /* visitanos */
 .visita{background:var(--black);overflow:hidden}
 .visita .glow.a{width:1100px;height:800px;right:-300px;top:-300px;background:radial-gradient(closest-side,rgba(187,73,21,.8),transparent)}
@@ -348,6 +366,22 @@ footer small{color:var(--cream-soft);font-size:13px;letter-spacing:.06em;line-he
     </div>
   </section>
 
+  <section class="insta pad" id="instagram" aria-labelledby="insta-t">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Instagram</span>
+          <h2 class="title" id="insta-t">Seguinos</h2>
+        </div>
+        <p>Lo último de nuestra comunidad en <a class="handle" href="https://www.instagram.com/sanaruruguay/" target="_blank" rel="noopener">@sanaruruguay</a>.</p>
+      </div>
+    </div>
+    <div class="ig-reel" id="igReel" aria-label="Publicaciones recientes de Instagram">
+      <div class="ig-track" id="igTrack"></div>
+    </div>
+    <div class="ig-foot"><a class="pill" href="https://www.instagram.com/sanaruruguay/" target="_blank" rel="noopener">Ver en Instagram</a></div>
+  </section>
+
   <section class="visita pad" id="visitanos" aria-labelledby="visita-t">
     <div class="glow a" aria-hidden="true"></div><div class="glow b" aria-hidden="true"></div>
     <div class="wrap">
@@ -398,6 +432,38 @@ footer small{color:var(--cream-soft);font-size:13px;letter-spacing:.06em;line-he
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ v.removeAttribute('autoplay'); v.pause(); v.currentTime=3.5; }
     else { var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
   }catch(e){}
+
+  /* Instagram: pega aca la URL del feed JSON de Behold (behold.so). Vacio = muestra fotos de respaldo. */
+  var IG_FEED_URL = '';
+  var IG_PROFILE = 'https://www.instagram.com/sanaruruguay/';
+  var IG_FALLBACK = ['img/servicio.webp','img/discipulado.webp','img/carrusel-0616.webp','img/jovenes.webp','img/carrusel-0703.webp','img/carrusel-0800.webp']
+    .map(function(src){ return {img:src, link:IG_PROFILE, caption:'', video:false}; });
+  var track=document.getElementById('igTrack');
+  function esc(t){ var d=document.createElement('div'); d.textContent=t||''; return d.innerHTML; }
+  function renderIG(items){
+    if(!items.length) return;
+    var html=items.map(function(it){
+      return '<a class="ig-tile" href="'+esc(it.link)+'" target="_blank" rel="noopener" aria-label="'+esc(it.caption?it.caption.slice(0,90):'Ver publicación en Instagram')+'">'
+        +'<img src="'+esc(it.img)+'" alt="" loading="lazy" decoding="async">'
+        +(it.video?'<svg class="kind" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>':'')
+        +(it.caption?'<span class="cap">'+esc(it.caption)+'</span>':'')+'</a>';
+    }).join('');
+    track.innerHTML=html+html.replace(/<a class="ig-tile"/g,'<a class="ig-tile" tabindex="-1" aria-hidden="true"');
+    track.style.setProperty('--ig-dur', Math.max(30, items.length*7)+'s');
+  }
+  function loadIG(){
+    if(!IG_FEED_URL){ renderIG(IG_FALLBACK); return; }
+    fetch(IG_FEED_URL,{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){
+      var posts=Array.isArray(d)?d:(d.posts||[]);
+      var items=posts.slice(0,12).map(function(p){
+        var big=p.sizes&&(p.sizes.medium||p.sizes.large);
+        var img=(big&&big.mediaUrl)||(p.mediaType==='VIDEO'?p.thumbnailUrl:p.mediaUrl)||p.thumbnailUrl;
+        return {img:img, link:p.permalink||IG_PROFILE, caption:p.prunedCaption||p.caption||'', video:p.mediaType==='VIDEO'};
+      }).filter(function(it){ return it.img; });
+      renderIG(items.length?items:IG_FALLBACK);
+    }).catch(function(){ if(!track.children.length) renderIG(IG_FALLBACK); });
+  }
+  loadIG(); setInterval(loadIG, 10*60*1000);
 })();
 </script>
 </body>
